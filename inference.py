@@ -4,7 +4,7 @@ import tensorflow as tf
 import numpy as np
 import argparse
 import matplotlib.pyplot as plt
-from spatial_transformer import ProjectiveTransformer
+from stn import spatial_transformer_network as transformer
 from tensorflow.keras.applications.convnext import ConvNeXtTiny, preprocess_input
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Dense
@@ -23,7 +23,7 @@ def main():
 
     base_model = ConvNeXtTiny(include_top=False, weights=None, input_shape=(400, 400, 3), pooling='avg')
     theta = Dense(8)(base_model.output)
-    stl = ProjectiveTransformer((400, 400)).transform(ref_img, theta)
+    stl = transformer(ref_img, theta, (400, 400))
     model = Model(base_model.input, stl)
 
     # Load the weights
